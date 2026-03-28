@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentlemans — Premium Companion Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8C97A;
+  --dark:#0A0A0F;
+  --dark2:#111118;
+  --dark3:#1A1A24;
+  --dark4:#22222F;
+  --text:#F0EDE8;
+  --muted:#9994A8;
+  --border:rgba(201,168,76,0.2);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+.page{display:none;min-height:100vh;flex-direction:column}
+.page.active{display:flex}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;border-bottom:1px solid var(--border);background:rgba(10,10,15,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);letter-spacing:1px}
+.logo span{color:var(--text);font-weight:400}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.88rem;letter-spacing:0.5px;cursor:pointer;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.btn{padding:0.55rem 1.4rem;border-radius:4px;font-size:0.85rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px}
+.btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--dark)}
+.btn-gold{background:var(--gold);border:1px solid var(--gold);color:var(--dark);font-weight:500}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-dark{background:var(--dark4);border:1px solid var(--border);color:var(--text)}
+.btn-dark:hover{border-color:var(--gold);color:var(--gold)}
+
+/* HERO */
+.hero{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,168,76,0.08),transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-tag{display:inline-block;border:1px solid var(--border);color:var(--gold);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;padding:0.4rem 1rem;border-radius:2px;margin-bottom:2rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.15;margin-bottom:1.5rem}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:var(--muted);font-size:1rem;line-height:1.8;max-width:520px;margin:0 auto 2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:3rem;justify-content:center;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold)}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.2rem;letter-spacing:0.5px}
+
+/* SECTION */
+.section{padding:5rem 2.5rem;max-width:1100px;margin:0 auto;width:100%}
+.section-tag{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}
+.section-title{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1rem}
+.section-sub{color:var(--muted);font-size:0.95rem;line-height:1.8;max-width:500px}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;margin-top:2.5rem}
+.card{background:var(--dark3);border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:pointer;transition:all 0.25s;position:relative}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:var(--dark4);position:relative}
+.card-badge{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--dark);font-size:0.7rem;font-weight:500;padding:3px 8px;border-radius:2px;letter-spacing:0.5px}
+.card-badge.avail{background:#2a6b3a;color:#7fda9f}
+.card-body{padding:1.1rem}
+.card-name{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:0.3rem}
+.card-meta{font-size:0.8rem;color:var(--muted);display:flex;gap:0.8rem;align-items:center;margin-bottom:0.7rem}
+.card-rate{color:var(--gold);font-size:0.95rem;font-weight:500}
+.card-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.6rem}
+.tag{background:var(--dark4);border:1px solid var(--border);color:var(--muted);font-size:0.7rem;padding:2px 8px;border-radius:2px}
+.stars{color:var(--gold);font-size:0.85rem}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2.5rem}
+.step{text-align:center;padding:2rem 1.2rem;background:var(--dark3);border:1px solid var(--border);border-radius:8px;position:relative}
+.step-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--border);position:absolute;top:0.8rem;right:1rem;line-height:1}
+.step-icon{font-size:2rem;margin-bottom:1rem}
+.step-title{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:0.5rem;color:var(--gold)}
+.step-desc{font-size:0.83rem;color:var(--muted);line-height:1.7}
+
+/* FORMS */
+.form-page{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--dark)}
+.form-box{background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:2.5rem;width:100%;max-width:420px}
+.form-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);text-align:center;margin-bottom:0.3rem}
+.form-sub{text-align:center;color:var(--muted);font-size:0.83rem;margin-bottom:2rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:0.8rem;color:var(--muted);margin-bottom:0.4rem;letter-spacing:0.5px}
+.form-group input,.form-group select{width:100%;background:var(--dark4);border:1px solid var(--border);border-radius:5px;padding:0.7rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border 0.2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold)}
+.form-group input::placeholder{color:var(--muted)}
+.form-divider{text-align:center;color:var(--muted);font-size:0.8rem;margin:1.2rem 0;position:relative}
+.form-divider::before,.form-divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:var(--border)}
+.form-divider::before{left:0}.form-divider::after{right:0}
+.form-link{text-align:center;font-size:0.83rem;color:var(--muted);margin-top:1rem}
+.form-link a{color:var(--gold);cursor:pointer;text-decoration:none}
+.form-link a:hover{text-decoration:underline}
+.full-btn{width:100%;padding:0.75rem;font-size:0.9rem;border-radius:5px;margin-top:0.5rem}
+.role-select{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:1.2rem}
+.role-btn{padding:0.9rem;background:var(--dark4);border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;text-align:center;transition:all 0.2s;font-size:0.85rem;font-family:'DM Sans',sans-serif}
+.role-btn.selected{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.07)}
+.role-icon{font-size:1.5rem;display:block;margin-bottom:0.3rem}
+
+/* PROFILE */
+.profile-hero{background:var(--dark3);border-bottom:1px solid var(--border);padding:2.5rem;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.avatar{width:90px;height:90px;border-radius:50%;background:var(--dark4);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.5rem;flex-shrink:0}
+.profile-info h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:0.3rem}
+.profile-info p{color:var(--muted);font-size:0.9rem;margin-bottom:0.6rem}
+.profile-badges{display:flex;gap:0.5rem;flex-wrap:wrap}
+.badge{border:1px solid var(--border);color:var(--gold);font-size:0.72rem;padding:3px 10px;border-radius:2px;letter-spacing:0.5px}
+.profile-rate{margin-left:auto;text-align:right}
+.profile-rate .rate{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold)}
+.profile-rate .rate-label{color:var(--muted);font-size:0.8rem}
+.profile-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--dark2)}
+.tab-btn{padding:0.9rem 1.5rem;background:none;border:none;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;border-bottom:2px solid transparent;transition:all 0.2s}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.profile-body{padding:2rem 2.5rem;display:grid;grid-template-columns:1fr 320px;gap:2rem;max-width:1100px;width:100%;margin:0 auto}
+@media(max-width:700px){
+  .profile-body{grid-template-columns:1fr}
+  .stats{gap:1.5rem}
+  nav{padding:1rem}
+  .nav-links{display:none}
+}
+.info-section{margin-bottom:1.8rem}
+.info-label{font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;border-bottom:1px solid var(--border);padding-bottom:0.5rem}
+.info-text{font-size:0.92rem;line-height:1.8;color:var(--text)}
+.skill-list{display:flex;gap:0.5rem;flex-wrap:wrap}
+.skill-pill{background:var(--dark4);border:1px solid var(--border);color:var(--text);font-size:0.78rem;padding:4px 12px;border-radius:20px}
+.booking-box{background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:1.5rem;height:fit-content;position:sticky;top:80px}
+.booking-box h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1.2rem}
+.book-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.85rem}
+.book-row span:first-child{color:var(--muted)}
+.book-row span:last-child{color:var(--gold);font-weight:500}
+.avail-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fbc6e;margin-right:6px}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--dark3);border:1px solid var(--gold);color:var(--gold);padding:0.8rem 1.4rem;border-radius:6px;font-size:0.85rem;z-index:999;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <nav>
+    <div class="logo">Gentleman<span>s</span></div>
+    <div class="nav-links">
+      <a onclick="showPage('page-browse')">Browse</a>
+      <a href="#how">How it Works</a>
+      <a href="#safety">Safety</a>
+    </div>
+    <div style="display:flex;gap:0.7rem">
+      <button class="btn btn-outline" onclick="showPage('page-login')">Sign In</button>
+      <button class="btn btn-gold" onclick="showPage('page-signup')">Join Free</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">✦ Premium Companion Service</div>
+      <h1>Rent a <em>Gentleman</em><br>For Any Occasion</h1>
+      <p>Discover verified, charming companions for dinners, events, travel, or simply good company. Safe, discreet, and professional.</p>
+      <div class="hero-btns">
+        <button class="btn btn-gold" onclick="showPage('page-browse')" style="padding:0.75rem 2rem;font-size:0.95rem">Browse Gentlemen</button>
+        <button class="btn btn-outline" onclick="showPage('page-signup')" style="padding:0.75rem 2rem;font-size:0.95rem">Become a Host</button>
+      </div>
+      <div class="stats">
+        <div><div class="stat-num">2,400+</div><div class="stat-label">Verified Gentlemen</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+        <div><div class="stat-num">60+</div><div class="stat-label">Cities Worldwide</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--dark2);width:100%" id="how">
+    <div class="section">
+      <div class="section-tag">✦ Simple Process</div>
+      <div class="section-title">How It Works</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-icon">🔍</div><div class="step-title">Browse & Filter</div><div class="step-desc">Search verified gentlemen by city, skills, availability, and hourly rate.</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-icon">📅</div><div class="step-title">Book by Hour or Day</div><div class="step-desc">Choose your preferred duration — a single hour or an entire day.</div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-icon">💳</div><div class="step-title">Secure Payment</div><div class="step-desc">Pay safely through our platform. Funds held until your booking is complete.</div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-icon">⭐</div><div class="step-title">Enjoy & Review</div><div class="step-desc">Meet your gentleman and leave a review to help others in the community.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">✦ Featured</div>
+    <div class="section-title">Top Gentlemen This Week</div>
+    <div class="section-sub">Hand-picked, highly-rated companions available near you.</div>
+    <div class="cards">
+      <div class="card" onclick="showPage('page-profile')">
+        <div class="card-img">🎩<div class="card-badge avail">Available</div></div>
+        <div class="card-body">
+          <div class="card-name">James Elliot</div>
+          <div class="card-meta"><span class="stars">★★★★★</span><span>4.9 (128)</span></div>
+          <div class="card-rate">$35 / hour · $200 / day</div>
+          <div class="card-tags"><span class="tag">Dinner Companion</span><span class="tag">Travel</span><span class="tag">English</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="showPage('page-profile')">
+        <div class="card-img">🕴️<div class="card-badge avail">Available</div></div>
+        <div class="card-body">
+          <div class="card-name">Alexander Ray</div>
+          <div class="card-meta"><span class="stars">★★★★★</span><span>4.8 (94)</span></div>
+          <div class="card-rate">$40 / hour · $250 / day</div>
+          <div class="card-tags"><span class="tag">Events</span><span class="tag">Chauffeur</span><span class="tag">French</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="showPage('page-profile')">
+        <div class="card-img">👔<div class="card-badge" style="background:#3a2a6b;color:#a990f5">Booked</div></div>
+        <div class="card-body">
+          <div class="card-name">Marco Rossi</div>
+          <div class="card-meta"><span class="stars">★★★★☆</span><span>4.7 (76)</span></div>
+          <div class="card-rate">$25 / hour · $160 / day</div>
+          <div class="card-tags"><span class="tag">Tour Guide</span><span class="tag">Italian</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="showPage('page-profile')">
+        <div class="card-img">🧥<div class="card-badge avail">Available</div></div>
+        <div class="card-body">
+          <div class="card-name">Daniel Chen</div>
+          <div class="card-meta"><span class="stars">★★★★★</span><span>5.0 (42)</span></div>
+          <div class="card-rate">$30 / hour · $180 / day</div>
+          <div class="card-tags"><span class="tag">Fitness</span><span class="tag">Bilingual</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <button class="btn btn-outline" onclick="showPage('page-browse')" style="padding:0.65rem 2rem">View All Gentlemen</button>
+    </div>
+  </div>
+
+  <div style="background:var(--dark2);width:100%" id="safety">
+    <div class="section" style="text-align:center">
+      <div class="section-tag" style="display:block">✦ Your Safety First</div>
+      <div class="section-title">Safe, Verified & Discreet</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin-top:2rem">
+        <div style="background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:1.5rem"><div style="font-size:1.8rem;margin-bottom:0.8rem">🪪</div><div style="font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:0.4rem">ID Verified</div><div style="font-size:0.82rem;color:var(--muted)">Every gentleman is verified with a government ID before joining.</div></div>
+        <div style="background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:1.5rem"><div style="font-size:1.8rem;margin-bottom:0.8rem">🔒</div><div style="font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:0.4rem">Secure Payments</div><div style="font-size:0.82rem;color:var(--muted)">All payments are encrypted and held safely until your booking ends.</div></div>
+        <div style="background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:1.5rem"><div style="font-size:1.8rem;margin-bottom:0.8rem">🛡️</div><div style="font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:0.4rem">Background Checks</div><div style="font-size:0.82rem;color:var(--muted)">Full background checks completed on all platform members.</div></div>
+        <div style="background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:1.5rem"><div style="font-size:1.8rem;margin-bottom:0.8rem">💬</div><div style="font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:0.4rem">24/7 Support</div><div style="font-size:0.82rem;color:var(--muted)">Our team is available around the clock to assist with any concern.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid var(--border);padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;background:var(--dark2)">
+    <div class="logo" style="font-size:1rem">Gentleman<span>s</span></div>
+    <div style="font-size:0.78rem;color:var(--muted)">© 2026 Gentlemans. All rights reserved. · Safe & Verified Platform</div>
+    <div style="display:flex;gap:1.5rem">
+      <a style="font-size:0.78rem;color:var(--muted);cursor:pointer">Privacy</a>
+      <a style="font-size:0.78rem;color:var(--muted);cursor:pointer">Terms</a>
+      <a style="font-size:0.78rem;color:var(--muted);cursor:pointer">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- BROWSE PAGE -->
+<div class="page" id="page-browse">
+  <nav>
+    <div class="logo" onclick="showPage('page-home')" style="cursor:pointer">Gentleman<span>s</span></div>
+    <div class="nav-links"><a onclick="showPage('page-home')">Home</a></div>
+    <div style="display:flex;gap:0.7rem">
+      <button class="btn btn-outline" onclick="showPage('page-login')">Sign In</button>
+      <button class="btn btn-gold" onclick="showPage('page-signup')">Join Free</button>
+    </div>
+  </nav>
+  <div style="padding:2rem 2.5rem;max-width:1100px;margin:0 auto;width:100%">
+    <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;align-items:center">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;flex:1">Browse Gentlemen</h2>
+      <select style="background:var(--dark3);border:1px solid var(--border);color:var(--text);padding:0.5rem 0.8rem;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.85rem"><option>All Cities</option><option>London</option><option>Paris</option><option>Dubai</option><option>Doha</option></select>
+      <select style="background:var(--dark3);border:1px solid var(--border);color:var(--text);padding:0.5rem 0.8rem;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.85rem"><option>Any Rate</option><option>$20–$30/hr</option><option>$30–$40/hr</option><option>$40+/hr</option></select>
+      <select style="background:var(--dark3);border:1px solid var(--border);color:var(--text);padding:0.5rem 0.8rem;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:0.85rem"><option>All Services</option><option>Dinner Companion</option><option>Travel</option><option>Events</option></select>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="showPage('page-profile')"><div class="card-img">🎩<div class="card-badge avail">Available</div></div><div class="card-body"><div class="card-name">James Elliot</div><div class="card-meta"><span class="stars">★★★★★</span>4.9 · London</div><div class="card-rate">$35/hr · $200/day</div><div class="card-tags"><span class="tag">Dinner</span><span class="tag">Travel</span></div></div></div>
+      <div class="card" onclick="showPage('page-profile')"><div class="card-img">🕴️<div class="card-badge avail">Available</div></div><div class="card-body"><div class="card-name">Alexander Ray</div><div class="card-meta"><span class="stars">★★★★★</span>4.8 · Paris</div><div class="card-rate">$40/hr · $250/day</div><div class="card-tags"><span class="tag">Events</span><span class="tag">French</span></div></div></div>
+      <div class="card" onclick="showPage('page-profile')"><div class="card-img">👔<div class="card-badge avail">Available</div></div><div class="card-body"><div class="card-name">Marco Rossi</div><div class="card-meta"><span class="stars">★★★★☆</span>4.7 · Rome</div><div class="card-rate">$25/hr · $160/day</div><div class="card-tags"><span class="tag">Tour Guide</span></div></div></div>
+      <div class="card" onclick="showPage('page-profile')"><div class="card-img">🧥<div class="card-badge avail">Available</div></div><div class="card-body"><div class="card-name">Daniel Chen</div><div class="card-meta"><span class="stars">★★★★★</span>5.0 · Dubai</div><div class="card-rate">$30/hr · $180/day</div><div class="card-tags"><span class="tag">Fitness</span></div></div></div>
+      <div class="card" onclick="showPage('page-profile')"><div class="card-img">🎭<div class="card-badge avail">Available</div></div><div class="card-body"><div class="card-name">Ethan Moore</div><div class="card-meta"><span class="stars">★★★★★</span>4.9 · Doha</div><div class="card-rate">$38/hr · $220/day</div><div class="card-tags"><span class="tag">Photography</span></div></div></div>
+      <div class="card" onclick="showPage('page-profile')"><div class="card-img">🤵<div class="card-badge" style="background:#3a2a6b;color:#a990f5">Booked</div></div><div class="card-body"><div class="card-name">Lucas Martin</div><div class="card-meta"><span class="stars">★★★★☆</span>4.6 · Madrid</div><div class="card-rate">$22/hr · $140/day</div><div class="card-tags"><span class="tag">Cooking</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="page" id="page-profile">
+  <nav>
+    <div class="logo" onclick="showPage('page-home')" style="cursor:pointer">Gentleman<span>s</span></div>
+    <div style="display:flex;gap:0.7rem">
+      <button class="btn btn-dark" onclick="showPage('page-browse')">← Back</button>
+      <button class="btn btn-gold" onclick="showPage('page-login')">Book Now</button>
+    </div>
+  </nav>
+  <div class="profile-hero">
+    <div class="avatar">🎩</div>
+    <div class="profile-info">
+      <h2>James Elliot</h2>
+      <p>📍 London, United Kingdom · Member since 2024</p>
+      <div class="profile-badges">
+        <div class="badge">✓ Verified ID</div>
+        <div class="badge">✓ Background Check</div>
+        <div class="badge">★ Top Rated</div>
+      </div>
+    </div>
+    <div class="profile-rate">
+      <div class="rate">$35</div>
+      <div class="rate-label">per hour</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.3rem">$200 / full day</div>
+    </div>
+  </div>
+  <div class="profile-tabs">
+    <button class="tab-btn active">About</button>
+    <button class="tab-btn">Reviews (128)</button>
+    <button class="tab-btn">Schedule</button>
+  </div>
+  <div class="profile-body">
+    <div>
+      <div class="info-section">
+        <div class="info-label">About James</div>
+        <div class="info-text">A cultured and well-traveled professional with a passion for fine dining, art, and meaningful conversation. I bring warmth, wit, and impeccable manners to every occasion — whether it's a gallery opening, a business dinner, or a leisurely afternoon stroll.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Skills & Services</div>
+        <div class="skill-list">
+          <span class="skill-pill">Dinner Companion</span><span class="skill-pill">Travel Partner</span><span class="skill-pill">Museum & Art Tours</span><span class="skill-pill">Event Escort</span><span class="skill-pill">Photography Trips</span><span class="skill-pill">Cooking Evenings</span>
+        </div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Languages</div>
+        <div class="skill-list"><span class="skill-pill">English (Native)</span><span class="skill-pill">French (Fluent)</span><span class="skill-pill">Spanish (Basic)</span></div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Recent Reviews</div>
+        <div style="background:var(--dark3);border:1px solid var(--border);border-radius:6px;padding:1rem;margin-bottom:0.8rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem"><span style="font-size:0.85rem;font-weight:500">Sarah M.</span><span class="stars" style="font-size:0.8rem">★★★★★</span></div>
+          <div style="font-size:0.83rem;color:var(--muted);line-height:1.7">James was absolutely wonderful for our company gala. Professional, charming, and made everyone feel at ease. Will definitely book again!</div>
+        </div>
+        <div style="background:var(--dark3);border:1px solid var(--border);border-radius:6px;padding:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem"><span style="font-size:0.85rem;font-weight:500">Priya K.</span><span class="stars" style="font-size:0.8rem">★★★★★</span></div>
+          <div style="font-size:0.83rem;color:var(--muted);line-height:1.7">Perfect travel companion in Paris. Knew all the best spots and was incredibly kind throughout the trip.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="booking-box">
+        <h3>Book James</h3>
+        <div class="form-group"><label>DATE</label><input type="date" style="width:100%"></div>
+        <div class="form-group"><label>DURATION</label>
+          <select style="width:100%;background:var(--dark4);border:1px solid var(--border);border-radius:5px;padding:0.6rem 0.8rem;color:var(--text);font-family:'DM Sans',sans-serif">
+            <option>1 Hour — $35</option><option>2 Hours — $70</option><option>4 Hours — $130</option><option>Full Day — $200</option>
+          </select>
+        </div>
+        <div class="book-row"><span>Rate</span><span>$35/hr</span></div>
+        <div class="book-row"><span>Platform Fee</span><span>$3.50</span></div>
+        <div class="book-row" style="font-size:0.9rem;font-weight:500;padding-top:0.8rem;border-top:1px solid var(--border)"><span style="color:var(--text)">Total</span><span>$38.50</span></div>
+        <button class="btn btn-gold full-btn" onclick="showToast('Redirecting to secure checkout...');showPage('page-login')">Book Now</button>
+        <div style="text-align:center;font-size:0.75rem;color:var(--muted);margin-top:0.8rem"><span class="avail-dot"></span>Available today · Instant confirmation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="page" id="page-login">
+  <nav>
+    <div class="logo" onclick="showPage('page-home')" style="cursor:pointer">Gentleman<span>s</span></div>
+  </nav>
+  <div class="form-page">
+    <div class="form-box">
+      <div class="form-logo">Gentleman<span style="color:var(--text);font-weight:400">s</span></div>
+      <div class="form-sub">Welcome back. Sign in to continue.</div>
+      <div class="form-group"><label>EMAIL ADDRESS</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>PASSWORD</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn btn-gold full-btn" onclick="showToast('Welcome back! Signing you in...')">Sign In</button>
+      <div class="form-divider">or</div>
+      <button class="btn btn-dark full-btn" onclick="showToast('Google login coming soon!')">Continue with Google</button>
+      <div class="form-link">Don't have an account? <a onclick="showPage('page-signup')">Create one free</a></div>
+      <div class="form-link" style="margin-top:0.4rem"><a>Forgot password?</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div class="page" id="page-signup">
+  <nav>
+    <div class="logo" onclick="showPage('page-home')" style="cursor:pointer">Gentleman<span>s</span></div>
+  </nav>
+  <div class="form-page">
+    <div class="form-box">
+      <div class="form-logo">Gentleman<span style="color:var(--text);font-weight:400">s</span></div>
+      <div class="form-sub">Join the premium platform. Free forever.</div>
+      <div style="margin-bottom:1rem;font-size:0.78rem;color:var(--muted);letter-spacing:0.5px">I AM JOINING AS A</div>
+      <div class="role-select">
+        <div class="role-btn selected" id="role-guest" onclick="selectRole('guest')"><span class="role-icon">👩</span>Guest Lady</div>
+        <div class="role-btn" id="role-gent" onclick="selectRole('gent')"><span class="role-icon">🎩</span>Gentleman</div>
+      </div>
+      <div class="form-group"><label>FULL NAME</label><input type="text" placeholder="Your full name"></div>
+      <div class="form-group"><label>EMAIL ADDRESS</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>PASSWORD</label><input type="password" placeholder="Min. 8 characters"></div>
+      <div class="form-group"><label>COUNTRY</label>
+        <select>
+          <option>Qatar</option><option>Pakistan</option><option>United Kingdom</option><option>UAE</option><option>France</option><option>United States</option><option>Other</option>
+        </select>
+      </div>
+      <button class="btn btn-gold full-btn" onclick="showToast('Account created! Welcome to Gentlemans ✦')">Create Account</button>
+      <div class="form-link">Already have an account? <a onclick="showPage('page-login')">Sign in</a></div>
+      <div style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:1rem;line-height:1.6">By joining you agree to our Terms of Service and Privacy Policy. All members are verified for safety.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById(id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0)}
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000)
+}
+function selectRole(r){
+  document.getElementById('role-guest').classList.toggle('selected',r==='guest');
+  document.getElementById('role-gent').classList.toggle('selected',r==='gent');
+}
+</script>
+</body>
+</html>
